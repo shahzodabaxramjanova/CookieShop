@@ -117,8 +117,10 @@ public class Main {
                 if (Math.round(cash * 100) >= Math.round(total * 100)) {
                     return cash;
                 }
+                System.out.println("Sorry, that is not enough. Please try again.");
+            } else {
+                System.out.println("Please enter a valid amount, for example 5 or 5.50.");
             }
-            System.out.println("Sorry, that is not enough. Please try again.");
         }
     }
 
