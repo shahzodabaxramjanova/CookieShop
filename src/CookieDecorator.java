@@ -10,7 +10,10 @@ public abstract class CookieDecorator implements Cookie {
     }
 
     public abstract String getExtraName();
+
     public abstract double getExtraPrice();
+
+    public abstract CookieDecorator wrap(Cookie cookie);
 
     @Override
     public String getDescription() {
