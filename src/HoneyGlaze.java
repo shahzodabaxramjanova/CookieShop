@@ -13,4 +13,9 @@ public class HoneyGlaze extends Glaze {
     public double getExtraPrice() {
         return 0.90;
     }
+
+    @Override
+    public CookieDecorator wrap(Cookie cookie) {
+        return new HoneyGlaze(cookie);
+    }
 }
