@@ -5,12 +5,12 @@ public class Sprinkles extends CookieDecorator {
     }
 
     @Override
-    public String getDescription() {
-        return cookie.getDescription() + ", Sprinkles";
+    public String getExtraName() {
+        return "Sprinkles";
     }
 
     @Override
-    public double getPrice() {
-        return cookie.getPrice() + 0.50;
+    public double getExtraPrice() {
+        return 0.50;
     }
 }

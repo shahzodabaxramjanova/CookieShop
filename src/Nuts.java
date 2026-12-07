@@ -5,12 +5,12 @@ public class Nuts extends CookieDecorator {
     }
 
     @Override
-    public String getDescription() {
-        return cookie.getDescription() + ", Nuts";
+    public String getExtraName() {
+        return "Nuts";
     }
 
     @Override
-    public double getPrice() {
-        return cookie.getPrice() + 0.80;
+    public double getExtraPrice() {
+        return 0.80;
     }
 }
