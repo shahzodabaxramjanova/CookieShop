@@ -1,6 +1,6 @@
 public class ButterCookie extends BaseCookie {
-    
-    public ButterCookie() {
-        super("Butter Cookie", 1.80);
+
+    public ButterCookie(String name, double price) {
+        super(name, price);
     }
 }

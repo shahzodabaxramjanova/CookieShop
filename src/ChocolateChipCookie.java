@@ -1,6 +1,6 @@
 public class ChocolateChipCookie extends BaseCookie {
 
-    public ChocolateChipCookie() {
-        super("Chocolate Chip Cookie", 2.50);
+    public ChocolateChipCookie(String name, double price) {
+        super(name, price);
     }
 }
