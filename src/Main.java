@@ -13,9 +13,9 @@ public class Main {
 
         System.out.println();
         System.out.println("Which cookie would you like today?");
-        System.out.println("1. Chocolate Chip Cookie ($2.50)");
-        System.out.println("2. Oatmeal Cookie ($2.00)");
-        System.out.println("3. Butter Cookie ($1.80)");
+        System.out.printf("1. Chocolate Chip Cookie ($%.2f)%n", ChocolateChipCookie.PRICE);
+        System.out.printf("2. Oatmeal Cookie ($%.2f)%n", OatmealCookie.PRICE);
+        System.out.printf("3. Butter Cookie ($%.2f)%n", ButterCookie.PRICE);
         int cookieChoice = readChoice(1, 3);
 
         Order order = new Order(CookieFactory.createCookie(cookieChoice));
@@ -27,11 +27,11 @@ public class Main {
         while (customising) {
             System.out.println();
             System.out.println("Let's make your cookie special:");
-            System.out.println("1. Add Sprinkles (+$0.50)");
-            System.out.println("2. Add Nuts (+$0.80)");
-            System.out.println("3. Add Extra Chocolate (+$0.70)");
-            System.out.println("4. Add Caramel Glaze (+$1.00)");
-            System.out.println("5. Add Honey Glaze (+$0.90)");
+            System.out.printf("1. Add Sprinkles (+$%.2f)%n", Sprinkles.PRICE);
+            System.out.printf("2. Add Nuts (+$%.2f)%n", Nuts.PRICE);
+            System.out.printf("3. Add Extra Chocolate (+$%.2f)%n", ExtraChocolate.PRICE);
+            System.out.printf("4. Add Caramel Glaze (+$%.2f)%n", CaramelGlaze.PRICE);
+            System.out.printf("5. Add Honey Glaze (+$%.2f)%n", HoneyGlaze.PRICE);
             System.out.println("6. Remove the last extra");
             System.out.println("7. Done");
             int choice = readChoice(1, 7);
