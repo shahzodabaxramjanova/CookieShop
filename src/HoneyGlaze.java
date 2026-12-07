@@ -1,5 +1,16 @@
 public class HoneyGlaze extends Glaze {
-    public HoneyGlaze(Cookie cookie) { super(cookie); }
-    @Override public String getExtraName() { return "Honey Glaze"; }
-    @Override public double getExtraPrice() { return 0.90; }
+
+    public HoneyGlaze(Cookie cookie) {
+        super(cookie);
+    }
+
+    @Override
+    public String getDescription() {
+        return cookie.getDescription() + ", Honey Glaze";
+    }
+
+    @Override
+    public double getPrice() {
+        return cookie.getPrice() + 0.90;
+    }
 }
