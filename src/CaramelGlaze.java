@@ -5,12 +5,12 @@ public class CaramelGlaze extends Glaze {
     }
 
     @Override
-    public String getDescription() {
-        return cookie.getDescription() + ", Caramel Glaze";
+    public String getExtraName() {
+        return "Caramel Glaze";
     }
 
     @Override
-    public double getPrice() {
-        return cookie.getPrice() + 1.00;
+    public double getExtraPrice() {
+        return 1.00;
     }
 }
