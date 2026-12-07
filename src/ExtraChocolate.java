@@ -13,4 +13,9 @@ public class ExtraChocolate extends CookieDecorator {
     public double getExtraPrice() {
         return 0.70;
     }
+
+    @Override
+    public CookieDecorator wrap(Cookie cookie) {
+        return new ExtraChocolate(cookie);
+    }
 }

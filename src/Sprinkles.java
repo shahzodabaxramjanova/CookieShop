@@ -13,4 +13,9 @@ public class Sprinkles extends CookieDecorator {
     public double getExtraPrice() {
         return 0.50;
     }
+
+    @Override
+    public CookieDecorator wrap(Cookie cookie) {
+        return new Sprinkles(cookie);
+    }
 }
