@@ -1,3 +1,3 @@
 public interface OrderObserver {
-    void update(String message);
+    void update(String message, Cookie cookie);
 }
