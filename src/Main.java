@@ -114,7 +114,7 @@ public class Main {
         while (true) {
             System.out.printf("Enter the cash amount (at least $%.2f): ", total);
             String input = readLine().replace(',', '.');
-            if (input.matches("\\d+(\\.\\d{1,2})?")) {
+            if (input.matches("\\d{1,6}(\\.\\d{1,2})?")) {
                 double cash = Double.parseDouble(input);
                 if (Math.round(cash * 100) >= Math.round(total * 100)) {
                     return cash;
