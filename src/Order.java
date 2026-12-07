@@ -67,10 +67,10 @@ public class Order {
         ArrayList<String> extras = new ArrayList<>();
         Cookie current = cookie;
         while (current instanceof CookieDecorator) {
-            Cookie inner = ((CookieDecorator) current).getCookie();
-            String extraName = current.getDescription().substring(inner.getDescription().length() + 2);
-            extras.add(0, String.format("  + %-28s%8s", extraName, String.format("$%.2f", current.getPrice() - inner.getPrice())));
-            current = inner;
+            CookieDecorator extra = (CookieDecorator) current;
+            extras.add(0, String.format("  + %-28s%8s",
+                    extra.getExtraName(), String.format("$%.2f", extra.getExtraPrice())));
+            current = extra.getCookie();
         }
 
         System.out.println("          COOKIE SHOP RECEIPT");
