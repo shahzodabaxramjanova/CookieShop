@@ -1,4 +1,5 @@
 public class CaramelGlaze extends Glaze {
+    public static final double PRICE = 1.00;
 
     public CaramelGlaze(Cookie cookie) {
         super(cookie);
@@ -11,7 +12,7 @@ public class CaramelGlaze extends Glaze {
 
     @Override
     public double getExtraPrice() {
-        return 1.00;
+        return PRICE;
     }
 
     @Override

@@ -1,4 +1,5 @@
 public class HoneyGlaze extends Glaze {
+    public static final double PRICE = 0.90;
 
     public HoneyGlaze(Cookie cookie) {
         super(cookie);
@@ -11,7 +12,7 @@ public class HoneyGlaze extends Glaze {
 
     @Override
     public double getExtraPrice() {
-        return 0.90;
+        return PRICE;
     }
 
     @Override
