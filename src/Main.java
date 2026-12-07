@@ -5,7 +5,7 @@ public class Main {
 
     public static void main(String[] args) {
         System.out.println("Hi, welcome to the Cookie Shop.");
-        System.out.print("What is your name? ");
+        System.out.print("What is your name?: ");
         String name = readLine();
         if (name.isEmpty()) {
             name = "Guest";
