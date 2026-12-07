@@ -98,7 +98,7 @@ public class Main {
         while (true) {
             System.out.print("Enter your choice (" + min + "-" + max + "): ");
             String input = readLine();
-            if (input.matches("\\d+")) {
+            if (input.matches("\\d{1,2}")) {
                 int number = Integer.parseInt(input);
                 if (number >= min && number <= max) {
                     return number;
