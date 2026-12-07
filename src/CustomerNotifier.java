@@ -6,7 +6,7 @@ public class CustomerNotifier implements OrderObserver {
     }
 
     @Override
-    public void update(String message) {
+    public void update(String message, Cookie cookie) {
         System.out.println("[Notification for " + customerName + "] " + message);
     }
 }
