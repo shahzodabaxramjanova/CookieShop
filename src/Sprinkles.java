@@ -1,4 +1,5 @@
 public class Sprinkles extends CookieDecorator {
+    public static final double PRICE = 0.50;
 
     public Sprinkles(Cookie cookie) {
         super(cookie);
@@ -11,7 +12,7 @@ public class Sprinkles extends CookieDecorator {
 
     @Override
     public double getExtraPrice() {
-        return 0.50;
+        return PRICE;
     }
 
     @Override
