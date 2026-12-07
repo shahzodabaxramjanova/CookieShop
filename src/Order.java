@@ -22,12 +22,12 @@ public class Order {
 
     private void notifyObservers(String message) {
         for (OrderObserver observer : observers) {
-            observer.update(message);
+            observer.update(message, cookie);
         }
     }
 
     private String getSummary() {
-        return String.format("%s. Price: $%.2f", cookie.getDescription(), getTotal());
+        return String.format("%s. Price: $%.2f", cookie.getDescription().replace(", ", " + "), getTotal());
     }
 
     public void start() {
@@ -59,7 +59,7 @@ public class Order {
             cookie = ((CookieDecorator) cookie).getCookie();
             notifyObservers("Done. The last extra was removed. Your cookie: " + getSummary() + ".");
         } else {
-            notifyObservers("Your cookie has no extras yet. Add something tasty first.");
+            notifyObservers("Your cookie has no extras yet. Try adding a topping first.");
         }
     }
 
@@ -73,7 +73,6 @@ public class Order {
             current = inner;
         }
 
-
         System.out.println("          COOKIE SHOP RECEIPT");
         System.out.println("========================================");
         System.out.println("Customer: " + customerName);
@@ -85,8 +84,6 @@ public class Order {
         System.out.println("----------------------------------------");
         System.out.printf("%-32s%8s%n", "TOTAL:", String.format("$%.2f", getTotal()));
         System.out.println("========================================");
-        System.out.println("   Thank you for choosing our cookies :)");
-
     }
 
     public void place() {
