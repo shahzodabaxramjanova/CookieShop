@@ -108,6 +108,6 @@ public class Order {
     }
 
     public void cancel() {
-        notifyObservers("Oops. Your order is cancelled. We'll wait for you next time.");
+        notifyObservers("Oops. Your order is cancelled. We'll wait for you next time. Bye.");
     }
 }
