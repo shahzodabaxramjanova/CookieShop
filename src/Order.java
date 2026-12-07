@@ -36,11 +36,28 @@ public class Order {
 
     public void addTopping(CookieDecorator topping) {
         if (topping instanceof Glaze && hasGlaze()) {
-            notifyObservers("Your cookie already has a glaze. To change it, please remove the current glaze first.");
+            cookie = topping.wrap(withoutGlaze());
+            notifyObservers("Glaze swapped. Your cookie: " + getSummary() + ".");
             return;
         }
         cookie = topping;
         notifyObservers("Yummy choice. Your cookie: " + getSummary() + ".");
+    }
+
+    private Cookie withoutGlaze() {
+        ArrayList<CookieDecorator> kept = new ArrayList<>();
+        Cookie current = cookie;
+        while (current instanceof CookieDecorator) {
+            CookieDecorator layer = (CookieDecorator) current;
+            if (!(layer instanceof Glaze)) {
+                kept.add(0, layer);
+            }
+            current = layer.getCookie();
+        }
+        for (CookieDecorator layer : kept) {
+            current = layer.wrap(current);
+        }
+        return current;
     }
 
     public boolean hasGlaze() {
@@ -72,7 +89,7 @@ public class Order {
                     extra.getExtraName(), String.format("$%.2f", extra.getExtraPrice())));
             current = extra.getCookie();
         }
-
+        
         System.out.println("          COOKIE SHOP RECEIPT");
         System.out.println("========================================");
         System.out.println("Customer: " + customerName);
