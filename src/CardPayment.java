@@ -7,6 +7,6 @@ public class CardPayment implements Payable {
 
     @Override
     public void pay(double amount) {
-        System.out.printf("Paid $%.2f by card **** ***** ***** %s.%n", amount, lastDigits);
+        System.out.printf("Paid $%.2f by card **** **** **** %s.%n", amount, lastDigits);
     }
 }
