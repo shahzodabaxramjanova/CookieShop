@@ -7,6 +7,6 @@ public class CashPayment implements Payable {
 
     @Override
     public void pay(double amount) {
-        System.out.printf("Paid $%.2f in cash. Your change is $%.2f.%n", amount, cash - amount);
-    }
+        double change = (Math.round(cash * 100) - Math.round(amount * 100)) / 100.0;
+        System.out.printf("Paid $%.2f in cash. Your change is $%.2f.%n", amount, change);    }
 }

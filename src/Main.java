@@ -114,7 +114,7 @@ public class Main {
             String input = readLine();
             if (input.matches("\\d+(\\.\\d{1,2})?")) {
                 double cash = Double.parseDouble(input);
-                if (cash >= total) {
+                if (Math.round(cash * 100) >= Math.round(total * 100)) {
                     return cash;
                 }
             }
