@@ -1,9 +1,11 @@
+import java.util.Locale;
 import java.util.Scanner;
 
 public class Main {
     private static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
         System.out.println("Hi, welcome to the Cookie Shop.");
         System.out.print("What is your name?: ");
         String name = readLine();
@@ -111,7 +113,7 @@ public class Main {
     private static double readCash(double total) {
         while (true) {
             System.out.printf("Enter the cash amount (at least $%.2f): ", total);
-            String input = readLine();
+            String input = readLine().replace(',', '.');
             if (input.matches("\\d+(\\.\\d{1,2})?")) {
                 double cash = Double.parseDouble(input);
                 if (Math.round(cash * 100) >= Math.round(total * 100)) {
